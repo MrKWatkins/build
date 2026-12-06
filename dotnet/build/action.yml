@@ -27,7 +27,7 @@ inputs:
     default: 'true'
   dotnet-version:
     description: .NET SDK version to install.
-    default: 10.0.x
+    default: 11.0.x
 runs:
   using: composite
   steps:

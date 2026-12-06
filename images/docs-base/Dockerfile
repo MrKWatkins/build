@@ -37,6 +37,7 @@ COPY LICENSE /opt/docs/LICENSE
 COPY docs /opt/docs
 RUN printf '#!/bin/sh\ncat /opt/docs/versions.txt\nexec node /opt/docs/tooling/docs.mjs "$@"\n' > /usr/local/bin/docs \
     && chmod +x /usr/local/bin/docs \
-    && printf 'Node %s\nVitePress 1.6.4\nVue 3.5.44\nVale 3.24.0\nMicrosoft styles 0.15.1\nwrite-good styles 0.4.1\n' "$(node --version)" > /opt/docs/versions.txt
+    && printf 'Node %s\nVitePress 1.6.4\nVue %s\nVale 3.24.0\nMicrosoft styles 0.15.1\nwrite-good styles 0.4.1\n' "$(node --version)" \
+        "$(node -p "require('/opt/docs/tooling/node_modules/vue/package.json').version")" > /opt/docs/versions.txt
 WORKDIR /workspace
 ENTRYPOINT ["docs"]

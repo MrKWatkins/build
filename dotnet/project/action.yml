@@ -41,7 +41,7 @@ inputs:
     description: Generate test summaries. Requires Microsoft.Testing.Extensions.TrxReport in every test project.
     default: 'true'
   dotnet-version:
-    default: 10.0.x
+    default: 11.0.x
     description: SDK version to install.
   nuget-user:
     description: NuGet trusted publishing profile.

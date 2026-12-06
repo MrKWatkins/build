@@ -3,7 +3,7 @@ description: Install the SDK and cache global NuGet packages without skipping re
 inputs:
   dotnet-version:
     description: .NET SDK version to install.
-    default: 10.0.x
+    default: 11.0.x
   directory:
     description: Checkout root containing the tracked dependency files.
     default: .

@@ -32,9 +32,9 @@ def test_api_builds_each_project_once_with_released_version(api, runner):
     configure(
         api,
         [
-            "src/One/bin/Release/net10.0/One.dll",
-            "src/One/bin/Release/net10.0/Extra.dll",
-            "src/Two/bin/Release/net10.0/Two.dll",
+            "src/One/bin/Release/net11.0/One.dll",
+            "src/One/bin/Release/net11.0/Extra.dll",
+            "src/Two/bin/Release/net11.0/Two.dll",
         ],
     )
     build.build_api()
@@ -55,11 +55,11 @@ def test_api_builds_each_project_once_with_released_version(api, runner):
 
 @pytest.mark.parametrize(
     "path,diagnostic",
-    [("src/Two/bin/Debug/net10.0/Two.dll", "bin/Release"), ("../outside/bin/Release/net10.0/Other.dll", "escapes")],
+    [("src/Two/bin/Debug/net11.0/Two.dll", "bin/Release"), ("../outside/bin/Release/net11.0/Other.dll", "escapes")],
 )
 def test_invalid_api_paths_stop_before_building_any_project(api, runner, path, diagnostic):
     (api / "artifacts/outside").mkdir()
-    configure(api, ["src/One/bin/Release/net10.0/One.dll", path])
+    configure(api, ["src/One/bin/Release/net11.0/One.dll", path])
     with pytest.raises(ValueError, match=diagnostic):
         build.build_api()
     assert not runner.calls
@@ -70,7 +70,7 @@ def test_api_rejects_symlink_outside_checkout(api, runner):
     outside.mkdir()
     (outside / "Other.csproj").touch()
     (api / "artifacts/api-source/src/Outside").symlink_to(outside)
-    configure(api, ["src/Outside/bin/Release/net10.0/Other.dll"])
+    configure(api, ["src/Outside/bin/Release/net11.0/Other.dll"])
     with pytest.raises(ValueError, match="escapes"):
         build.build_api()
     assert not runner.calls
@@ -87,7 +87,7 @@ def test_api_rejects_invalid_configuration(api, runner, invalid):
 
 
 def test_api_stops_after_compilation_failure(api, runner):
-    configure(api, ["src/One/bin/Release/net10.0/One.dll", "src/Two/bin/Release/net10.0/Two.dll"])
+    configure(api, ["src/One/bin/Release/net11.0/One.dll", "src/Two/bin/Release/net11.0/Two.dll"])
     runner.handler = lambda args, kwargs: (7, "")
     with pytest.raises(subprocess.CalledProcessError) as failure:
         build.build_api()
@@ -97,7 +97,7 @@ def test_api_stops_after_compilation_failure(api, runner):
 
 def test_api_requires_one_project_per_directory(api, runner):
     (api / "artifacts/api-source/src/One/Extra.csproj").touch()
-    configure(api, ["src/One/bin/Release/net10.0/One.dll"])
+    configure(api, ["src/One/bin/Release/net11.0/One.dll"])
     with pytest.raises(ValueError, match="one .csproj"):
         build.build_api()
     assert not runner.calls

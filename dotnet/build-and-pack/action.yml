@@ -30,7 +30,7 @@ inputs:
     default: 'true'
   dotnet-version:
     description: SDK version to install.
-    default: 10.0.x
+    default: 11.0.x
 outputs:
   directory:
     description: Absolute directory containing the prepared packages.

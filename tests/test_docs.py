@@ -277,7 +277,7 @@ def test_dotnet_image_has_runtime_without_sdk_or_package_cache(image):
         "for (const path of ['/usr/share/dotnet/sdk', '/root/.nuget/packages']) "
         "assert.equal(fs.existsSync(path), false, path); "
         "const packs = '/usr/share/dotnet/packs/Microsoft.NETCore.App.Ref'; "
-        "assert(fs.readdirSync(packs).some(version => fs.existsSync(packs + '/' + version + '/ref/net10.0/System.Runtime.xml'))); "
+        "assert(fs.readdirSync(packs).some(version => fs.existsSync(packs + '/' + version + '/ref/net11.0/System.Runtime.xml'))); "
         "const runtimes = cp.execFileSync('dotnet', ['--list-runtimes'], {encoding: 'utf8'}); "
         "const runtime = runtimes.match(/^Microsoft.NETCore.App (\\S+)/m); "
         "assert(runtime); "
@@ -329,7 +329,7 @@ def test_repeated_navigation_fits_bounded_heap(image):
 def test_invalid_documentation_does_not_produce_site(workspace, image, mutation, diagnostic):
     usage = workspace / "docs/content/usage.md"
     if mutation == "api-prose":
-        xml = workspace / "src/Example/bin/Release/net10.0/Example.xml"
+        xml = workspace / "src/Example/bin/Release/net11.0/Example.xml"
         original = xml.read_text()
         assert "A strongly typed value" in original
         xml.write_text(original.replace("A strongly typed value", "A strongly-typed value"))

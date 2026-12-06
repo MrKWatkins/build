@@ -13,8 +13,8 @@
   "api": {
     "generator": "sesharp",
     "assemblies": [
-      "src/Example/bin/Release/net10.0/Example.dll",
-      "src/Support/bin/Release/net10.0/Support.dll"
+      "src/Example/bin/Release/net11.0/Example.dll",
+      "src/Support/bin/Release/net11.0/Support.dll"
     ],
     "introductions": [{ "text": "Introduction", "link": "/api/introduction" }]
   }

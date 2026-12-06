@@ -6,7 +6,7 @@ As this is just for personal projects I will not be accepting feature or pull re
 
 ## Conventions
 
-- Linux runners with Bash; .NET 10 and native Microsoft Testing Platform.
+- Linux runners with Bash; .NET 11 and native Microsoft Testing Platform.
 - Solutions live in `src`; documentation will use `docs`.
 - Release builds use `Release` and one stable `major.minor.patch` version,  without a `v` prefix. Release tags use `v`.
 - Generated outputs go under ignored `artifacts` directories.
@@ -147,7 +147,7 @@ including after test or reporting failures. Artifacts are retained for 14 days a
 multiple builds in one job. Disabling coverage excludes its files from the upload; disabling .NET test reporting excludes test results.
 No artifact is created when there are no enabled report files. Python test reporting is always enabled.
 
-Other build inputs are `directory` (default `src`), `version` (optional), `test-filter` (optional), and `dotnet-version` (default `10.0.x`).
+Other build inputs are `directory` (default `src`), `version` (optional), `test-filter` (optional), and `dotnet-version` (default `11.0.x`).
 
 ### NuGet caching
 
@@ -265,7 +265,7 @@ uv run ruff format --check .
 uv run pytest
 ```
 
-Use `uv run pytest --run-dotnet` for the real .NET 10 packaging tests. `uv run python scripts/build.py build-images` builds both Docker images and runs the
+Use `uv run pytest --run-dotnet` for the real .NET 11 packaging tests. `uv run python scripts/build.py build-images` builds both Docker images and runs the
 Docker documentation tests; `uv run pytest tests/test_docs.py --run-docker` reruns those tests against prepared images. Ordinary tests need no .NET SDK,
 Docker or publishing credentials. Navigation unit tests also use Node, which is provided by GitHub’s runners. CI also runs actionlint. Dependabot maintains action references. Reporting runs without external reporting tools; coverage.py is a development-only collector for Python integration tests.
 
@@ -296,7 +296,7 @@ Put handwritten pages in `docs/content` and configure the site in `docs/site.jso
   "guide": [{ "text": "Overview", "link": "/" }],
   "api": {
     "generator": "sesharp",
-    "assemblies": ["src/Example/bin/Release/net10.0/Example.dll"]
+    "assemblies": ["src/Example/bin/Release/net11.0/Example.dll"]
   }
 }
 ```
@@ -358,10 +358,10 @@ rule: correct those comments and select the override explicitly until a release 
 
 ## Documentation images
 
-The Linux amd64 images contain Node 26, VitePress 1.6.4, Vue, Vale and shared styles. The .NET variant adds Sesharp 1.19.0, runtime 10.0 and framework XML,
+The Linux amd64 images contain Node 26, VitePress 1.6.4, Vue, Vale and shared styles. The .NET variant adds Sesharp 1.19.0, runtime 11.0 and framework XML,
 with no SDK or WASM workload. npm dependencies are locked; Vite is overridden to a compatible patched release. Third-party licences remain in the image.
 
-Build and test locally with Docker and the .NET 10 SDK:
+Build and test locally with Docker and the .NET 11 SDK:
 
 ```bash
 uv run python scripts/build.py build-images
@@ -452,7 +452,7 @@ packages that need .NET through pythonnet.
 - uses: MrKWatkins/build/python/project@main
   with:
     python-version: '3.14'
-    dotnet-version: 10.0.x
+    dotnet-version: 11.0.x
 ```
 
 Call it once per Python matrix version. Set `docs: 'false'` on the other matrix legs to validate the site once. `coverage-source` defaults to `src`;

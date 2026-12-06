@@ -33,7 +33,7 @@ def compiled_library(tmp_path, monkeypatch):
     ]:
         result = build.run("dotnet", *args, capture=True, check=False)
         assert result.returncode == 0, result.stdout
-    return directory / "bin/Release/net10.0/BuildFixture.dll"
+    return directory / "bin/Release/net11.0/BuildFixture.dll"
 
 
 def test_real_pack_creates_packages_and_symbols_without_rebuilding(compiled_library, tmp_path):
