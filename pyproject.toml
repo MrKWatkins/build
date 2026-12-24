@@ -9,7 +9,7 @@ dev = [
     "coverage>=7.18.0",
     "griffe2md==1.5.1",
     "pytest",
-    "pyyaml>=6.0.4",
+    "pyyaml>=6.0.5",
     "ruff",
 ]
 
