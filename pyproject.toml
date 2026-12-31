@@ -6,8 +6,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "coverage>=7.18.0",
-    "griffe2md==1.5.1",
+    "coverage>=7.18.1",
+    "griffe2md==1.5.2",
     "pytest",
     "pyyaml>=6.0.5",
     "ruff",
